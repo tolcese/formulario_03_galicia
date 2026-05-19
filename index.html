@@ -12,10 +12,30 @@ body{font-family:'Segoe UI',Arial,sans-serif;background:#f0f2f5;min-height:100vh
 .hdr{background:linear-gradient(135deg,#0f2d5c,#1a5099);padding:14px 20px;display:flex;justify-content:space-between;align-items:center;border-radius:10px;margin-bottom:14px;}
 .hdr-title{color:#fff;font-size:17px;font-weight:600;font-family:monospace;letter-spacing:.5px;}
 .hdr-sub{color:rgba(255,255,255,.65);font-size:10px;margin-top:2px;}
+.hdr-btns{display:flex;gap:6px;align-items:center;flex-wrap:wrap;}
 .btn-print{background:#d96b10;color:#fff;border:none;padding:9px 20px;border-radius:6px;cursor:pointer;font-size:13px;font-weight:600;transition:background .15s;}
 .btn-print:hover{background:#c05e0d;}
-.btn-calib{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.3);padding:9px 15px;border-radius:6px;cursor:pointer;font-size:11px;margin-right:6px;transition:background .15s;}
-.btn-calib:hover{background:rgba(255,255,255,.22);}
+.btn-sec{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.3);padding:9px 15px;border-radius:6px;cursor:pointer;font-size:11px;transition:background .15s;}
+.btn-sec:hover{background:rgba(255,255,255,.22);}
+.btn-green{background:#1a7a3a;color:#fff;border:none;padding:9px 15px;border-radius:6px;cursor:pointer;font-size:12px;font-weight:600;transition:background .15s;}
+.btn-green:hover{background:#155e2d;}
+
+/* Panel de formularios guardados */
+.saved-panel{background:#fff;border:1px solid #dde3ef;border-radius:10px;padding:16px 18px;margin-bottom:12px;box-shadow:0 1px 4px rgba(0,0,0,.06);}
+.saved-panel h3{font-size:12px;font-weight:600;color:#1e4492;text-transform:uppercase;letter-spacing:.7px;margin-bottom:12px;padding-bottom:6px;border-bottom:1.5px solid #1e4492;}
+.saved-list{display:flex;flex-direction:column;gap:6px;margin-bottom:12px;}
+.saved-item{display:flex;align-items:center;gap:8px;padding:8px 10px;background:#f4f7ff;border:1px solid #c8d6f0;border-radius:6px;}
+.saved-item-name{flex:1;font-size:13px;color:#1a2340;font-weight:500;}
+.saved-item-date{font-size:10px;color:#8899bb;margin-right:4px;}
+.btn-load{background:#1e4492;color:#fff;border:none;padding:5px 12px;border-radius:4px;cursor:pointer;font-size:11px;font-weight:600;}
+.btn-load:hover{background:#163578;}
+.btn-del{background:#c0392b;color:#fff;border:none;padding:5px 10px;border-radius:4px;cursor:pointer;font-size:11px;font-weight:600;}
+.btn-del:hover{background:#a93226;}
+.saved-empty{font-size:12px;color:#a0aabf;font-style:italic;padding:6px 0;}
+.save-row{display:flex;gap:8px;align-items:center;}
+.save-row input{flex:1;padding:7px 10px;border:1.5px solid #4a7bc8;border-radius:5px;font-size:13px;font-family:'Segoe UI',Arial,sans-serif;color:#1a2340;background:#f8faff;}
+.save-row input:focus{outline:none;border-color:#1e4492;box-shadow:0 0 0 3px rgba(30,68,146,.15);}
+.save-row input::placeholder{color:#aab4cc;}
 
 .card{background:#fff;border:1px solid #dde3ef;border-radius:10px;padding:16px 18px;margin-bottom:12px;box-shadow:0 1px 4px rgba(0,0,0,.06);}
 .sec-hdr{display:flex;align-items:center;gap:8px;border-bottom:1.5px solid #1e4492;padding-bottom:6px;margin-bottom:14px;}
@@ -29,33 +49,15 @@ body{font-family:'Segoe UI',Arial,sans-serif;background:#f0f2f5;min-height:100vh
 .fld.w-md{flex:0 0 140px;}
 .fld.w-sm{flex:0 0 90px;}
 .fld.w-xs{flex:0 0 62px;}
-
 .fld label{font-size:9px;color:#6b7a99;margin-bottom:3px;text-transform:uppercase;letter-spacing:.55px;font-weight:600;}
-.fld input,.fld select{
-  padding:6px 8px;
-  border:1.5px solid #4a7bc8;
-  border-radius:5px;
-  font-size:12px;
-  font-family:'Courier New',monospace;
-  background:#f8faff;
-  color:#1a2340;
-  width:100%;
-  transition:border-color .15s, box-shadow .15s;
-}
-.fld input:focus,.fld select:focus{
-  outline:none;
-  border-color:#1e4492;
-  background:#fff;
-  box-shadow:0 0 0 3px rgba(30,68,146,.15);
-}
+.fld input,.fld select{padding:6px 8px;border:1.5px solid #4a7bc8;border-radius:5px;font-size:12px;font-family:'Courier New',monospace;background:#f8faff;color:#1a2340;width:100%;transition:border-color .15s,box-shadow .15s;}
+.fld input:focus,.fld select:focus{outline:none;border-color:#1e4492;background:#fff;box-shadow:0 0 0 3px rgba(30,68,146,.15);}
 .fld input::placeholder{color:#aab4cc;font-size:10px;font-family:'Segoe UI',Arial,sans-serif;}
-
 .radio-row{display:flex;gap:18px;margin-top:4px;}
 .radio-row label{font-size:12px;display:flex;align-items:center;gap:5px;cursor:pointer;color:#1a2340;}
 .chk-row{font-size:11px;display:flex;align-items:center;gap:6px;cursor:pointer;margin-bottom:10px;color:#6b7a99;}
 .note{font-size:10px;color:#a0aabf;font-style:italic;margin-bottom:10px;}
 
-/* Calibración */
 #calib-panel{display:none;}
 #calib-panel.show{display:block;}
 .calib-card{background:#fffbe6;border:1px solid #f0c040;border-radius:10px;padding:16px 18px;margin-bottom:12px;}
@@ -67,20 +69,15 @@ body{font-family:'Segoe UI',Arial,sans-serif;background:#f0f2f5;min-height:100vh
 .calib-field input[type=range]{width:160px;display:block;margin-bottom:4px;}
 .calib-field input[type=number]{width:70px;padding:4px 6px;border:1px solid #c0a030;border-radius:4px;font-size:12px;font-family:'Courier New',monospace;}
 
+.toast{position:fixed;bottom:24px;right:24px;background:#1a7a3a;color:#fff;padding:10px 20px;border-radius:8px;font-size:13px;font-weight:600;opacity:0;transition:opacity .3s;pointer-events:none;z-index:9999;}
+.toast.show{opacity:1;}
+
 .footer-note{text-align:center;font-size:10px;color:#a0aabf;padding:16px 0 0;}
 
-/* ===== PRINT ===== */
 @media print{
   *{visibility:hidden!important;}
   #f03p,#f03p *{visibility:visible!important;}
-  #f03p{
-    display:block!important;
-    position:fixed!important;
-    top:0!important;left:0!important;
-    width:210mm!important;height:297mm!important;
-    z-index:99999!important;
-    background:transparent!important;
-  }
+  #f03p{display:block!important;position:fixed!important;top:0!important;left:0!important;width:210mm!important;height:297mm!important;z-index:99999!important;background:transparent!important;}
   @page{size:A4;margin:0;}
 }
 #f03p{display:none;}
@@ -89,15 +86,27 @@ body{font-family:'Segoe UI',Arial,sans-serif;background:#f0f2f5;min-height:100vh
 <body>
 <div class="wrap">
 
-  <!-- HEADER -->
   <div class="hdr">
     <div>
       <div class="hdr-title">FORMULARIO 03</div>
       <div class="hdr-sub">Solicitud de Inscripción · Contrato Prendario · Dec. 15348/46 — Ley 12962</div>
     </div>
-    <div>
-      <button class="btn-calib" onclick="toggleCalib()">⚙ Calibrar</button>
+    <div class="hdr-btns">
+      <button class="btn-sec" onclick="toggleCalib()">⚙ Calibrar</button>
+      <button class="btn-sec" onclick="toggleSaved()">📂 Formularios</button>
+      <button class="btn-sec" onclick="nuevoForm()">＋ Nuevo</button>
       <button class="btn-print" onclick="window.print()">🖨 IMPRIMIR</button>
+    </div>
+  </div>
+
+  <!-- PANEL FORMULARIOS GUARDADOS -->
+  <div id="saved-panel" class="saved-panel" style="display:none;">
+    <h3>📂 Formularios guardados</h3>
+    <div id="saved-list" class="saved-list"></div>
+    <div style="font-size:11px;color:#6b7a99;margin-bottom:8px;font-weight:600;">Guardar formulario actual como:</div>
+    <div class="save-row">
+      <input type="text" id="save-name" placeholder="Ej: Ríos Elvio — AC237TD" onkeydown="if(event.key==='Enter')guardar()">
+      <button class="btn-green" onclick="guardar()">💾 Guardar</button>
     </div>
   </div>
 
@@ -210,10 +219,10 @@ body{font-family:'Segoe UI',Arial,sans-serif;background:#f0f2f5;min-height:100vh
     </div>
   </div>
 
-  <div class="footer-note">Los datos no se guardan al cerrar el navegador · Calibrá antes de imprimir sobre el formulario original</div>
+  <div class="footer-note">Los datos se guardan en este navegador · Calibrá antes de imprimir sobre el formulario original</div>
 </div>
 
-<!-- OVERLAY DE IMPRESIÓN -->
+<div class="toast" id="toast"></div>
 <div id="f03p"></div>
 
 <script>
@@ -262,6 +271,142 @@ var P={
   i_saldo_x:{t:282,l:186},i_precio_x:{t:290,l:186}
 };
 
+/* ---- TOAST ---- */
+function toast(msg,color){
+  var t=document.getElementById('toast');
+  t.textContent=msg;
+  t.style.background=color||'#1a7a3a';
+  t.classList.add('show');
+  setTimeout(function(){t.classList.remove('show');},2200);
+}
+
+/* ---- STORAGE ---- */
+var LS_KEY='f03_forms';
+function getAll(){
+  try{return JSON.parse(localStorage.getItem(LS_KEY)||'{}');}catch(e){return {};}
+}
+function saveAll(obj){localStorage.setItem(LS_KEY,JSON.stringify(obj));}
+
+function guardar(){
+  var name=document.getElementById('save-name').value.trim();
+  if(!name){toast('Escribí un nombre para el formulario','#c0392b');return;}
+  var all=getAll();
+  all[name]={data:JSON.parse(JSON.stringify(G)),fecha:new Date().toLocaleDateString('es-AR')};
+  saveAll(all);
+  document.getElementById('save-name').value='';
+  renderList();
+  toast('💾 Guardado: '+name);
+}
+
+function cargar(name){
+  var all=getAll();
+  if(!all[name])return;
+  var d=all[name].data;
+  Object.assign(G,d);
+  applyToForm();
+  document.getElementById('saved-panel').style.display='none';
+  toast('📂 Cargado: '+name,'#1e4492');
+}
+
+function eliminar(name){
+  if(!confirm('¿Eliminar "'+name+'"?'))return;
+  var all=getAll();
+  delete all[name];
+  saveAll(all);
+  renderList();
+  toast('Eliminado','#c0392b');
+}
+
+function renderList(){
+  var all=getAll();
+  var keys=Object.keys(all);
+  var el=document.getElementById('saved-list');
+  if(keys.length===0){
+    el.innerHTML='<div class="saved-empty">No hay formularios guardados todavía.</div>';
+    return;
+  }
+  el.innerHTML=keys.map(function(k){
+    var fecha=all[k].fecha||'';
+    return '<div class="saved-item">'+
+      '<span class="saved-item-name">'+k+'</span>'+
+      '<span class="saved-item-date">'+fecha+'</span>'+
+      '<button class="btn-load" onclick="cargar(\''+k.replace(/'/g,"\\'")+'\')" >Cargar</button>'+
+      '<button class="btn-del" onclick="eliminar(\''+k.replace(/'/g,"\\'")+'\')">✕</button>'+
+      '</div>';
+  }).join('');
+}
+
+function toggleSaved(){
+  var p=document.getElementById('saved-panel');
+  var show=p.style.display==='none';
+  p.style.display=show?'':'none';
+  if(show)renderList();
+}
+
+function nuevoForm(){
+  if(!confirm('¿Limpiar el formulario actual y empezar uno nuevo?'))return;
+  var keysToReset=['a_nro','a_dom','a_monto','a_dia','a_mes','a_anio',
+    'd_cuit','d_nombre','d_act','d_te','d_calle','d_nro','d_piso','d_dep','d_cp','d_loc','d_part','d_prov',
+    'd_docTipo','d_docNro','d_docAut','d_nacDia','d_nacMes','d_nacAnio','d_civil','d_nupcias','d_conyuge',
+    'd_inscNro','d_inscF','d_inscL','d_inscDia','d_inscMes','d_inscAnio',
+    'e_cuit','e_nombre','e_nac','e_sexo','e_prof','e_te','e_email','e_calle','e_nro','e_piso','e_dep','e_cp','e_loc','e_part','e_prov',
+    'e_docTipo','e_docNro','e_docAut','e_nacDia','e_nacMes','e_nacAnio','e_civil','e_nupcias','e_conyuge',
+    'e_inscNro','e_inscF','e_inscL','e_inscDia','e_inscMes','e_inscAnio',
+    'g_marca','g_tipo','g_modelo','g_mmot','g_nmot','g_mchas','g_nchas','i_grado'];
+  keysToReset.forEach(function(k){G[k]='';});
+  G.d_esEnt=false;G.e_esEnt=false;
+  G.d_civil='S';G.e_civil='S';
+  G.h_si='NO';G.i_claus='SI';G.i_conc='saldo';
+  G.d_docTipo='1';G.e_docTipo='1';
+  applyToForm();
+  toast('Formulario limpio','#555');
+}
+
+/* ---- APLICAR G AL FORMULARIO ---- */
+function applyToForm(){
+  var textIds=['a_nro','a_dom','a_monto','a_dia','a_mes','a_anio',
+    'd_cuit','d_nombre','d_act','d_te','d_calle','d_nro','d_piso','d_dep','d_cp','d_loc','d_part','d_prov',
+    'd_docNro','d_docAut','d_nacDia','d_nacMes','d_nacAnio','d_nupcias','d_conyuge',
+    'd_inscNro','d_inscF','d_inscL','d_inscDia','d_inscMes','d_inscAnio',
+    'e_cuit','e_nombre','e_nac','e_sexo','e_prof','e_te','e_email','e_calle','e_nro','e_piso','e_dep','e_cp','e_loc','e_part','e_prov',
+    'e_docNro','e_docAut','e_nacDia','e_nacMes','e_nacAnio','e_nupcias','e_conyuge',
+    'e_inscNro','e_inscF','e_inscL','e_inscDia','e_inscMes','e_inscAnio',
+    'g_marca','g_tipo','g_modelo','g_mmot','g_nmot','g_mchas','g_nchas','i_grado'];
+  textIds.forEach(function(id){
+    var el=document.getElementById(id);
+    if(el)el.value=G[id]||'';
+  });
+  // selects
+  ['d_docTipo','e_docTipo','d_civil','e_civil'].forEach(function(id){
+    var el=document.getElementById(id);
+    if(el)el.value=G[id]||'';
+  });
+  // checkboxes ent
+  ['d','e'].forEach(function(pre){
+    var cb=document.getElementById(pre+'_esEnt');
+    if(cb){
+      cb.checked=G[pre+'_esEnt'];
+      document.getElementById(pre+'-pf').style.display=G[pre+'_esEnt']?'none':'';
+      document.getElementById(pre+'-ej').style.display=G[pre+'_esEnt']?'':'none';
+    }
+    // estado civil visibility
+    var cv=G[pre+'_civil'];
+    var show=(cv==='C'||cv==='N');
+    var nup=document.getElementById(pre+'-nup');
+    var cony=document.getElementById(pre+'-cony');
+    if(nup)nup.style.display=show?'':'none';
+    if(cony)cony.style.display=show?'flex':'none';
+  });
+  // radios
+  document.querySelectorAll('input[name=h_si]').forEach(function(r){r.checked=(r.value===G.h_si);});
+  document.querySelectorAll('input[name=i_claus]').forEach(function(r){r.checked=(r.value===G.i_claus);});
+  document.querySelectorAll('input[name=i_conc]').forEach(function(r){r.checked=(r.value===G.i_conc);});
+  // dom note
+  if(G.a_dom)document.getElementById('dom-note').textContent='Dominio: '+G.a_dom+' (copiado automáticamente en sección G)';
+  buildPrint();
+}
+
+/* ---- PRINT ---- */
 function pt(p,v){
   if(!v)return'';
   return '<div style="position:absolute;top:'+(p.t+G.oy)+'mm;left:'+(p.l+G.ox)+'mm;font-size:'+G.fz+'pt;font-family:\'Courier New\',monospace;white-space:nowrap;line-height:1;color:#000;">'+v+'</div>';
@@ -269,7 +414,6 @@ function pt(p,v){
 function px(p){
   return '<div style="position:absolute;top:'+(p.t+G.oy)+'mm;left:'+(p.l+G.ox)+'mm;font-size:'+G.fz+'pt;font-family:\'Courier New\',monospace;white-space:nowrap;line-height:1;color:#000;font-weight:600;">X</div>';
 }
-
 function buildPrint(){
   var h='<div style="position:relative;width:210mm;height:297mm;overflow:hidden;background:transparent;">';
   h+=pt(P.a_dia,G.a_dia);h+=pt(P.a_mes,G.a_mes);h+=pt(P.a_anio,G.a_anio);
@@ -322,17 +466,13 @@ function buildPrint(){
 
 function upd(el){
   var v=el.value.toUpperCase();
-  el.value=v;
-  G[el.id]=v;
-  if(el.id==='a_dom'){
-    document.getElementById('dom-note').textContent='Dominio: '+v+' (copiado automáticamente en sección G)';
-  }
+  el.value=v;G[el.id]=v;
+  if(el.id==='a_dom')document.getElementById('dom-note').textContent='Dominio: '+v+' (copiado automáticamente en sección G)';
   buildPrint();
 }
 function updR(k,el){G[k]=el.value;buildPrint();}
 function updRaw(el){G[el.id]=el.value;buildPrint();}
 function updSel(el){G[el.id]=el.value;buildPrint();}
-
 function updCalib(){
   G.ox=parseFloat(document.getElementById('ox').value);
   G.oy=parseFloat(document.getElementById('oy').value);
@@ -346,13 +486,10 @@ function updCalib(){
   buildPrint();
 }
 function syncCalib(id){
-  var v=parseFloat(document.getElementById(id+'2').value);
-  document.getElementById(id).value=v;
+  document.getElementById(id).value=parseFloat(document.getElementById(id+'2').value);
   updCalib();
 }
-function toggleCalib(){
-  document.getElementById('calib-panel').classList.toggle('show');
-}
+function toggleCalib(){document.getElementById('calib-panel').classList.toggle('show');}
 function updCivil(pre,el){
   G[pre+'_civil']=el.value;
   var show=(el.value==='C'||el.value==='N');
@@ -371,65 +508,25 @@ function mkPB(pre){
   var isD=(pre==='d');
   var actLbl=isD?'Actividad':'Profesión';
   var actId=isD?'d_act':'e_prof';
-  return '<div class="row">'+
-    '<div class="fld w-md"><label>CUIT / CUIL</label><input id="'+pre+'_cuit" placeholder="XX-XXXXXXXX-X" oninput="upd(this)"></div>'+
-    '</div>'+
+  return '<div class="row"><div class="fld w-md"><label>CUIT / CUIL</label><input id="'+pre+'_cuit" placeholder="XX-XXXXXXXX-X" oninput="upd(this)"></div></div>'+
     '<div class="row"><div class="fld w-full"><label>Apellido y Nombre / Razón Social</label><input id="'+pre+'_nombre" placeholder="Apellido, Nombre o Razón Social" oninput="upd(this)"></div></div>'+
     (isD?'':'<div class="row"><div class="fld w-auto"><label>Nacionalidad</label><input id="e_nac" placeholder="Ej: ARGENTINA" oninput="upd(this)"></div><div class="fld w-xs"><label>Sexo</label><input id="e_sexo" placeholder="M/F" oninput="upd(this)"></div></div>')+
     '<div class="row"><div class="fld w-full"><label>'+actLbl+'</label><input id="'+actId+'" placeholder="Actividad o profesión" oninput="upd(this)"></div></div>'+
-    '<div class="row">'+
-    '<div class="fld w-md"><label>Teléfono</label><input id="'+pre+'_te" placeholder="011-XXXX-XXXX" oninput="upd(this)"></div>'+
-    (isD?'':'<div class="fld w-auto"><label>Email</label><input id="e_email" placeholder="email@dominio.com" oninput="updRaw(this)"></div>')+
-    '</div>'+
-    '<div class="row">'+
-    '<div class="fld w-auto"><label>Calle</label><input id="'+pre+'_calle" placeholder="Nombre de la calle" oninput="upd(this)"></div>'+
-    '<div class="fld w-xs"><label>Número</label><input id="'+pre+'_nro" placeholder="430" oninput="upd(this)"></div>'+
-    '<div class="fld w-xs"><label>Piso</label><input id="'+pre+'_piso" placeholder="PB" oninput="upd(this)"></div>'+
-    '<div class="fld w-xs"><label>Dep.</label><input id="'+pre+'_dep" placeholder="A" oninput="upd(this)"></div>'+
-    '<div class="fld w-sm"><label>Cód. Postal</label><input id="'+pre+'_cp" placeholder="C1000" oninput="upd(this)"></div>'+
-    '</div>'+
-    '<div class="row">'+
-    '<div class="fld w-auto"><label>Localidad / Capital Federal</label><input id="'+pre+'_loc" placeholder="Localidad" oninput="upd(this)"></div>'+
-    '<div class="fld w-auto"><label>Partido / Departamento</label><input id="'+pre+'_part" placeholder="Partido" oninput="upd(this)"></div>'+
-    '<div class="fld w-md"><label>Provincia</label><input id="'+pre+'_prov" placeholder="Provincia" oninput="upd(this)"></div>'+
-    '</div>'+
+    '<div class="row"><div class="fld w-md"><label>Teléfono</label><input id="'+pre+'_te" placeholder="011-XXXX-XXXX" oninput="upd(this)"></div>'+(isD?'':'<div class="fld w-auto"><label>Email</label><input id="e_email" placeholder="email@dominio.com" oninput="updRaw(this)"></div>')+'</div>'+
+    '<div class="row"><div class="fld w-auto"><label>Calle</label><input id="'+pre+'_calle" placeholder="Nombre de la calle" oninput="upd(this)"></div><div class="fld w-xs"><label>Número</label><input id="'+pre+'_nro" placeholder="430" oninput="upd(this)"></div><div class="fld w-xs"><label>Piso</label><input id="'+pre+'_piso" placeholder="PB" oninput="upd(this)"></div><div class="fld w-xs"><label>Dep.</label><input id="'+pre+'_dep" placeholder="A" oninput="upd(this)"></div><div class="fld w-sm"><label>Cód. Postal</label><input id="'+pre+'_cp" placeholder="C1000" oninput="upd(this)"></div></div>'+
+    '<div class="row"><div class="fld w-auto"><label>Localidad / Capital Federal</label><input id="'+pre+'_loc" placeholder="Localidad" oninput="upd(this)"></div><div class="fld w-auto"><label>Partido / Departamento</label><input id="'+pre+'_part" placeholder="Partido" oninput="upd(this)"></div><div class="fld w-md"><label>Provincia</label><input id="'+pre+'_prov" placeholder="Provincia" oninput="upd(this)"></div></div>'+
     '<label class="chk-row"><input type="checkbox" id="'+pre+'_esEnt" onchange="toggleEnt(\''+pre+'\',this)"> Es Persona Jurídica / Ente (empresa, banco, sociedad...)</label>'+
     '<div id="'+pre+'-pf">'+mkPF(pre)+'</div>'+
     '<div id="'+pre+'-ej" style="display:none;">'+mkEJ(pre)+'</div>';
 }
-
 function mkPF(pre){
-  return '<div class="row">'+
-    '<div class="fld w-sm"><label>Tipo doc.</label><select id="'+pre+'_docTipo" onchange="updSel(this)">'+
-    '<option value="1">1 — DNI</option><option value="2">2 — LE</option><option value="3">3 — LC</option>'+
-    '<option value="4">4 — DNI Ext.</option><option value="5">5 — CI</option><option value="6">6 — PASAP</option>'+
-    '</select></div>'+
-    '<div class="fld w-md"><label>Nº de documento</label><input id="'+pre+'_docNro" placeholder="Ej: 27549432" oninput="upd(this)"></div>'+
-    '<div class="fld w-auto"><label>Autoridad que lo expidió</label><input id="'+pre+'_docAut" placeholder="Ej: R.N.P." oninput="upd(this)"></div>'+
-    '</div>'+
-    '<div class="row">'+
-    '<div class="fld w-xs"><label>Fecha nac. día</label><input id="'+pre+'_nacDia" maxlength="2" placeholder="DD" oninput="upd(this)"></div>'+
-    '<div class="fld w-xs"><label>Mes</label><input id="'+pre+'_nacMes" maxlength="2" placeholder="MM" oninput="upd(this)"></div>'+
-    '<div class="fld w-xs"><label>Año</label><input id="'+pre+'_nacAnio" maxlength="4" placeholder="AAAA" oninput="upd(this)"></div>'+
-    '<div class="fld w-sm"><label>Estado civil</label><select id="'+pre+'_civil" onchange="updCivil(\''+pre+'\',this)">'+
-    '<option value="S">Soltero/a</option><option value="C">Casado/a</option><option value="V">Viudo/a</option>'+
-    '<option value="D">Divorciado/a</option><option value="N">Nupcias</option></select></div>'+
-    '<div class="fld w-xs" id="'+pre+'-nup" style="display:none"><label>Nº nupcias</label><input id="'+pre+'_nupcias" oninput="upd(this)"></div>'+
-    '</div>'+
+  return '<div class="row"><div class="fld w-sm"><label>Tipo doc.</label><select id="'+pre+'_docTipo" onchange="updSel(this)"><option value="1">1 — DNI</option><option value="2">2 — LE</option><option value="3">3 — LC</option><option value="4">4 — DNI Ext.</option><option value="5">5 — CI</option><option value="6">6 — PASAP</option></select></div><div class="fld w-md"><label>Nº de documento</label><input id="'+pre+'_docNro" placeholder="Ej: 27549432" oninput="upd(this)"></div><div class="fld w-auto"><label>Autoridad que lo expidió</label><input id="'+pre+'_docAut" placeholder="Ej: R.N.P." oninput="upd(this)"></div></div>'+
+    '<div class="row"><div class="fld w-xs"><label>Fecha nac. día</label><input id="'+pre+'_nacDia" maxlength="2" placeholder="DD" oninput="upd(this)"></div><div class="fld w-xs"><label>Mes</label><input id="'+pre+'_nacMes" maxlength="2" placeholder="MM" oninput="upd(this)"></div><div class="fld w-xs"><label>Año</label><input id="'+pre+'_nacAnio" maxlength="4" placeholder="AAAA" oninput="upd(this)"></div><div class="fld w-sm"><label>Estado civil</label><select id="'+pre+'_civil" onchange="updCivil(\''+pre+'\',this)"><option value="S">Soltero/a</option><option value="C">Casado/a</option><option value="V">Viudo/a</option><option value="D">Divorciado/a</option><option value="N">Nupcias</option></select></div><div class="fld w-xs" id="'+pre+'-nup" style="display:none"><label>Nº nupcias</label><input id="'+pre+'_nupcias" oninput="upd(this)"></div></div>'+
     '<div class="row" id="'+pre+'-cony" style="display:none"><div class="fld w-full"><label>Apellido y nombre del cónyuge</label><input id="'+pre+'_conyuge" oninput="upd(this)"></div></div>';
 }
-
 function mkEJ(pre){
-  return '<div class="row">'+
-    '<div class="fld w-md"><label>Nº inscripción</label><input id="'+pre+'_inscNro" placeholder="Nº" oninput="upd(this)"></div>'+
-    '<div class="fld w-xs"><label>F:</label><input id="'+pre+'_inscF" placeholder="32" oninput="upd(this)"></div>'+
-    '<div class="fld w-xs"><label>L°:</label><input id="'+pre+'_inscL" placeholder="20" oninput="upd(this)"></div>'+
-    '</div>'+
-    '<div class="row">'+
-    '<div class="fld w-xs"><label>Insc. día</label><input id="'+pre+'_inscDia" maxlength="2" placeholder="DD" oninput="upd(this)"></div>'+
-    '<div class="fld w-xs"><label>Mes</label><input id="'+pre+'_inscMes" maxlength="2" placeholder="MM" oninput="upd(this)"></div>'+
-    '<div class="fld w-xs"><label>Año</label><input id="'+pre+'_inscAnio" maxlength="4" placeholder="AAAA" oninput="upd(this)"></div>'+
-    '</div>';
+  return '<div class="row"><div class="fld w-md"><label>Nº inscripción</label><input id="'+pre+'_inscNro" placeholder="Nº" oninput="upd(this)"></div><div class="fld w-xs"><label>F:</label><input id="'+pre+'_inscF" placeholder="32" oninput="upd(this)"></div><div class="fld w-xs"><label>L°:</label><input id="'+pre+'_inscL" placeholder="20" oninput="upd(this)"></div></div>'+
+    '<div class="row"><div class="fld w-xs"><label>Insc. día</label><input id="'+pre+'_inscDia" maxlength="2" placeholder="DD" oninput="upd(this)"></div><div class="fld w-xs"><label>Mes</label><input id="'+pre+'_inscMes" maxlength="2" placeholder="MM" oninput="upd(this)"></div><div class="fld w-xs"><label>Año</label><input id="'+pre+'_inscAnio" maxlength="4" placeholder="AAAA" oninput="upd(this)"></div></div>';
 }
 
 document.getElementById('d-block').innerHTML=mkPB('d');
